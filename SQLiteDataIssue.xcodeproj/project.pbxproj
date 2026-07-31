@@ -602,8 +602,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pointfreeco/swift-structured-queries.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.34.0;
+				branch = "json-each-availability-group-updates";
+				kind = branch;
 			};
 			traits = (
 				CasePaths,
