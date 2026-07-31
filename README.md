@@ -90,6 +90,14 @@ rather than a single value:
 .order { $0.time.interval.desc() }
 ```
 
+Coalescing the double optional before sorting also never finishes:
+
+```swift
+.order { _, header in
+    (header.time.interval.startDate ?? Date.distantPast).desc()
+}
+```
+
 ## Environment
 
 - Xcode 27.0 (27A5228h), Swift 6.4
