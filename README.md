@@ -117,6 +117,17 @@ the return type all error too.
 The same project on 0.34.0 hangs, so this is a difference on the branch
 rather than in how the project is set up.
 
+It also depends on how the code is split across files. With the schema and
+the query in a single file, the same declarations compile on the branch.
+Splitting them into `Schema.swift` and `Queries.swift` brings the error
+back, so the conformance generated for the nested `@Selection` struct
+appears not to be visible from the other file:
+
+| | one file | two files |
+|---|---|---|
+| 0.34.0 | — | hangs |
+| #337 branch | compiles | `Interval` does not conform |
+
 ## Environment
 
 - Xcode 27.0 (27A5228h), Swift 6.4
