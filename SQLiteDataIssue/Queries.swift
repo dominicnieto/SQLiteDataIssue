@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SQLiteData
+import StructuredQueriesSQLite
 
 // Building this file never finishes.
 //
@@ -24,8 +24,8 @@ struct WorkoutListRow: Identifiable {
     let detailsFetchedAt: Date?
 }
 
-func workoutRows(_ db: Database) throws -> [WorkoutListRow] {
-    try WorkoutRecord
+func workoutRows() -> some SelectStatementOf<WorkoutListRow> {
+    WorkoutRecord
         .join(HealthRecord.all) { $0.id.eq($1.id) }
         .order { _, header in header.time.interval.startDate.desc() }  // <-- never finishes
         .select { workout, header in
@@ -37,5 +37,4 @@ func workoutRows(_ db: Database) throws -> [WorkoutListRow] {
                 detailsFetchedAt: workout.detailsFetchedAt
             )
         }
-        .fetchAll(db)
 }

@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1D663D1B301D53640030C08A /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 1D663D1A301D53640030C08A /* SQLiteData */; };
+		1D663D1B301D53640030C08A /* StructuredQueriesSQLite in Frameworks */ = {isa = PBXBuildFile; productRef = 1D663D1A301D53640030C08A /* StructuredQueriesSQLite */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,7 +55,7 @@
 		1D663CC0301D473D0030C08A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				1D663D1B301D53640030C08A /* SQLiteData in Frameworks */,
+				1D663D1B301D53640030C08A /* StructuredQueriesSQLite in Frameworks */,
 			);
 		};
 		1D663CCF301D473E0030C08A /* Frameworks */ = {
@@ -109,7 +109,7 @@
 			);
 			name = SQLiteDataIssue;
 			packageProductDependencies = (
-				1D663D1A301D53640030C08A /* SQLiteData */,
+				1D663D1A301D53640030C08A /* StructuredQueriesSQLite */,
 			);
 			productName = SQLiteDataIssue;
 			productReference = 1D663CC3301D473D0030C08A /* SQLiteDataIssue.app */;
@@ -190,7 +190,7 @@
 			mainGroup = 1D663CBA301D473D0030C08A;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				1D663D19301D53640030C08A /* XCRemoteSwiftPackageReference "sqlite-data" */,
+				1D663D20301D53640030C08A /* XCRemoteSwiftPackageReference "swift-structured-queries" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1D663CC4301D473D0030C08A /* Products */;
@@ -598,12 +598,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		1D663D19301D53640030C08A /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
+		1D663D20301D53640030C08A /* XCRemoteSwiftPackageReference "swift-structured-queries" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/sqlite-data.git";
+			repositoryURL = "https://github.com/pointfreeco/swift-structured-queries.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.8.2;
+				minimumVersion = 0.34.0;
 			};
 			traits = (
 				CasePaths,
@@ -613,10 +613,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		1D663D1A301D53640030C08A /* SQLiteData */ = {
+		1D663D1A301D53640030C08A /* StructuredQueriesSQLite */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 1D663D19301D53640030C08A /* XCRemoteSwiftPackageReference "sqlite-data" */;
-			productName = SQLiteData;
+			package = 1D663D20301D53640030C08A /* XCRemoteSwiftPackageReference "swift-structured-queries" */;
+			productName = StructuredQueriesSQLite;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

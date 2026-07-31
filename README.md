@@ -10,7 +10,7 @@ compiling. Commenting out the marked `.order` line in `workoutRows(_:)`
 makes the file compile in a few seconds.
 
 The `CasePaths` and `LazyInitializableByDefault` traits are enabled on the
-`sqlite-data` dependency.
+`swift-structured-queries` dependency.
 
 ## The shape
 
@@ -98,8 +98,29 @@ Coalescing the double optional before sorting also never finishes:
 }
 ```
 
+## On the #337 branch
+
+Pointing the same project at `json-each-availability-group-updates`
+(`StructuredQueriesSQLite`, same traits, same sources) fails fast instead
+of hanging, but it fails on the schema rather than the query, so the
+`.order` line is never reached:
+
+```
+Type 'HealthRecord.RecordTime.Interval' does not conform to
+protocol 'QueryRepresentable'
+```
+
+reported in the macro expansion for `RecordTime`'s `@Selection`.
+`HealthRecord` then stops conforming to `Table`, so `.all`, `.order` and
+the return type all error too.
+
+The same project on 0.34.0 hangs, so this is a difference on the branch
+rather than in how the project is set up.
+
 ## Environment
 
 - Xcode 27.0 (27A5228h), Swift 6.4
-- sqlite-data 1.8.2
-- swift-structured-queries 0.34.0
+- swift-structured-queries 0.34.0 (`StructuredQueriesSQLite`), traits
+  `CasePaths` and `LazyInitializableByDefault`
+- No sqlite-data dependency: the hang is in type checking, so nothing is
+  executed and no database is needed

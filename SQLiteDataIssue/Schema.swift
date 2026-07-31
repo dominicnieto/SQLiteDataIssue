@@ -1,5 +1,5 @@
 import Foundation
-import SQLiteData
+import StructuredQueriesSQLite
 
 // Reduced from a health-record schema. `healthRecords` is a shared header
 // table for every kind of record, so it carries several @Selection enum
